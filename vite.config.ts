@@ -19,6 +19,10 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        redesign: resolve(__dirname, 'redesign/index.html'),
+      },
       output: {
         manualChunks(id) {
           if (id.includes('/repos/') || id.includes('\\repos\\') || id.includes('repoSources')) {

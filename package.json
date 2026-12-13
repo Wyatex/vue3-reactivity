@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "dev:redesign": "vite --port 5174 --open /redesign/",
+    "build": "vue-tsc -b && vue-tsc --noEmit -p redesign/tsconfig.json && vite build",
+    "typecheck:redesign": "vue-tsc --noEmit -p redesign/tsconfig.json",
     "preview": "vite preview"
   },
   "dependencies": {
